@@ -1,128 +1,64 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
+<!-- 우측 패널 내부 상단 시계: 완전히 숨김 -->
+<TextClock
+    android:id="@+id/rightClock"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:visibility="gone" />
+
+<!-- 좌측 70% 영역 루트: 위로 쓸어올리는 제스처를 감지할 컨테이너 -->
+<FrameLayout
+    android:id="@+id/leftStageContainer"
+    android:layout_width="0dp"
     android:layout_height="match_parent"
-    android:background="@color/bg_obsidian"
-    android:baselineAligned="false"
-    android:orientation="horizontal"
-    android:padding="12dp">
+    android:layout_weight="7">
 
-    <!-- 좌측 70%: 지도 앱 전용 슬롯 (하단 독 제거, 자동 실행 지원) -->
-    <FrameLayout
-        android:id="@+id/leftSlotContainer"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_marginEnd="10dp"
-        android:layout_weight="7"
-        android:background="@drawable/bg_panel"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackground">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="24dp">
-
-            <TextView
-                android:id="@+id/tvSlotTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="MAP SLOT"
-                android:textColor="@color/accent_sand"
-                android:textSize="28sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvSlotSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:text="런처 실행 시 지정된 지도 앱이 좌측에 자동 실행됩니다"
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
-        </LinearLayout>
-    </FrameLayout>
-
-    <!-- 우측 30%: 시계 없음, 주간 달력 + 구글 캘린더 열기 + 2x3 앱 그리드 -->
+    <!-- 기본 대기/오류 안내 패널 (지도 실행 성공 시 자동 숨김) -->
     <LinearLayout
-        android:id="@+id/rightPanel"
-        android:layout_width="0dp"
+        android:id="@+id/cockpitPlaceholder"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_weight="3"
-        android:background="@drawable/bg_panel"
-        android:orientation="vertical"
-        android:padding="14dp">
+        android:gravity="center"
+        android:orientation="vertical">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="38dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+        <TextView
+            android:id="@+id/txtStatusTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SM7 COCKPIT"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/btnPrevWeek"
-                style="@style/Widget.SM7Launcher.TransparentButton"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:text="◀"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/tvWeekTitle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:textColor="@color/text_primary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnNextWeek"
-                style="@style/Widget.SM7Launcher.TransparentButton"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:text="▶"
-                android:textSize="14sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/weekCalendarRow"
-            android:layout_width="match_parent"
+        <TextView
+            android:id="@+id/txtStatusSub"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="horizontal" />
-
-        <Button
-            android:id="@+id/btnOpenGoogleCalendar"
-            style="@style/Widget.SM7Launcher.TransparentButton"
-            android:layout_width="match_parent"
-            android:layout_height="34dp"
-            android:layout_marginTop="8dp"
-            android:text="구글 달력 열기"
-            android:textColor="@color/accent_sand"
-            android:textSize="12sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@color/stroke_subtle" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvQuickApps"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:overScrollMode="never" />
+            android:text="지도를 불러오는 중..."
+            android:textColor="#AAAAAA"
+            android:textSize="14sp" />
     </LinearLayout>
-</LinearLayout>
+
+    <!-- 하단 독: 평소에는 숨김, 아래->위 스와이프 시 올라옴 -->
+    <LinearLayout
+        android:id="@+id/bottomDock"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom"
+        android:background="#CC121212"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:translationY="120dp"
+        android:alpha="0">
+        <!-- 기존 홈 / 내비 / 음악 / 전체 앱 / 화면 끄기 버튼 유지 -->
+    </LinearLayout>
+
+    <!-- 하단 가장자리 터치 감지용 투명 제스처 바 (48dp 높이) -->
+    <View
+        android:id="@+id/dockGestureZone"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom"
+        android:background="@android:color/transparent" />
+</FrameLayout>
