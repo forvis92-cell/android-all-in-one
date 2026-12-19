@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg_obsidian">#0D0D0F</color>
+    <color name="bg_panel">#16181D</color>
+    <color name="bg_tile">#1F222A</color>
+    <color name="stroke_subtle">#2D313C</color>
+    <color name="text_primary">#F3F4F6</color>
+    <color name="text_secondary">#9CA3AF</color>
+    <color name="accent_sand">#E5C79F</color>
+</resources>

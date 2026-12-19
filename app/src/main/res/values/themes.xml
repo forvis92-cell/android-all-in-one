@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.SM7Launcher" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/bg_obsidian</item>
+        <item name="colorPrimary">@color/accent_sand</item>
+    </style>
+
+    <style name="Widget.SM7Launcher.TransparentButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:padding">4dp</item>
+    </style>
+</resources>
