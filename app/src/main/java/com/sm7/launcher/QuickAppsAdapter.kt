@@ -9,12 +9,14 @@ import com.sm7.launcher.databinding.ItemAppTileBinding
 
 data class QuickAppItem(
     val label: String,
-    val packageName: String
+    val packageName: String,
+    val isMapApp: Boolean = false
 )
 
 class QuickAppsAdapter(
     private val items: List<QuickAppItem>,
-    private val onClick: (QuickAppItem) -> Unit
+    private val onClick: (QuickAppItem) -> Unit,
+    private val onLongClick: ((QuickAppItem) -> Boolean)? = null
 ) : RecyclerView.Adapter<QuickAppsAdapter.VH>() {
 
     inner class VH(val binding: ItemAppTileBinding) : RecyclerView.ViewHolder(binding.root)
@@ -39,6 +41,9 @@ class QuickAppsAdapter(
         }
         holder.binding.ivIcon.setImageDrawable(icon)
         holder.binding.root.setOnClickListener { onClick(item) }
+        holder.binding.root.setOnLongClickListener {
+            onLongClick?.invoke(item) ?: false
+        }
     }
 
     override fun getItemCount(): Int = items.size
