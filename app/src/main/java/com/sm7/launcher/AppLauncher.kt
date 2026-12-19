@@ -3,6 +3,7 @@ package com.sm7.launcher
 import android.app.Activity
 import android.app.ActivityOptions
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.graphics.Rect
 import android.os.Build
 import android.util.DisplayMetrics
@@ -35,7 +36,7 @@ object AppLauncher {
                 val options = ActivityOptions.makeBasic().apply {
                     setLaunchBounds(bounds)
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        launchWindowingMode = 5 // WINDOWING_MODE_FREEFORM
+                        setLaunchWindowingMode(ActivityInfo.WINDOWING_MODE_FREEFORM)
                     }
                 }
                 activity.startActivity(intent, options.toBundle())
