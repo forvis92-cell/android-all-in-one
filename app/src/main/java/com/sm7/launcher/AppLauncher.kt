@@ -35,7 +35,15 @@ object AppLauncher {
                 val options = ActivityOptions.makeBasic().apply {
                     setLaunchBounds(bounds)
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        launchWindowingMode = 5 // WINDOWING_MODE_FREEFORM
+                        try {
+                            val method = ActivityOptions::class.java.getMethod(
+                                "setLaunchWindowingMode",
+                                Int::class.javaPrimitiveType
+                            )
+                            method.invoke(this, 5) // WINDOWING_MODE_FREEFORM (펌웨어 지원 시)
+                        } catch (_: Exception) {
+                            // 미지원 펌웨어는 bounds만 적용
+                        }
                     }
                 }
                 activity.startActivity(intent, options.toBundle())
