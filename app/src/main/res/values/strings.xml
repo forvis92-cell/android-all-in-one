@@ -1,8 +1,0 @@
-<resources>
-    <string name="app_name">SM7 Launcher</string>
-    <string name="dock_home">홈</string>
-    <string name="dock_navi">내비</string>
-    <string name="dock_music">음악</string>
-    <string name="dock_apps">전체 앱</string>
-    <string name="dock_screen_off">화면 끄기</string>
-</resources>
